@@ -1,7 +1,5 @@
 # Ngrams For Alice
 
-Based on [Using a Markov chain to generate readable nonsense with 20 lines of Python](https://benhoyt.com/writings/markov-chain/). // Nov 2023
-
 ## Outputs
 
 Lewis Carroll. Alice's adventures in Wonderland
@@ -12,27 +10,88 @@ Lewis Carroll. Alice's adventures in Wonderland
 
 "Just at this moment Alice felt a little more conversation with her face like the look of the shepherd boy--and the sneeze of the creature, but on second thoughts she decided on going into the wood."
 
-"There's no pleasing them!'   Alice replied in an agony of terror."
+"There's no pleasing them! Alice replied in an agony of terror."
+
+"I know I do! said Alice in a trembling voice to a work or any part of this electronic work, you must return the medium with your written explanation."
 
 ## Ngram internals
 
-```text
-the jury    : eagerly | asked. | had | wrote | consider
-before the  : trial's | end | trial's | officer
-on his      : flappers, | spectacles | spectacles. | knee, | slate
-So they     : went | sat | began | got | had | got | couldn't
+> [!NOTE]
+> Define `Enable_PrintStatistics` constant as `true`, then rebuild project.
 
-the Gryphon,: half | and | `she | and | before | sighing | `you | with | `that | and | and, | the | and
-the Gryphon.: Alice | `It's | `--you | `Of | `Then, | `Back | `We | `I've | `The | `Do | `I | `It | `How | `Well, | `They
-the Gryphon : answered, | said | went | never | remarked | interrupted | replied | went | replied | added | in | as | hastily. | repeated | went | said, | only | whispered
-```
-
-## Repeated but why?
-
-Words are chosen randomly. If words are repeated more often, they will be appear more often.
+### Top 10 most-branching n-grams
 
 ```text
-before the  : trial's | end | trial's | officer
+in the      → United (10)
+the terms   → of (13)
+terms of    → this (10)
+the Project → Gutenberg (22)
+out of      → the (11)
+one of      → the (14)
+she said    → to (17)
+the White   → Rabbit (10)
+* *         → * (54)
+said to     → herself, (10) | the (11)
+said the    → Caterpillar. (12) | King, (10) | Mock (19) | King. (10)
+a minute    → or (11)
+the March   → Hare (14) | Hare. (10)
+the Mock    → Turtle (28)
 ```
 
-`before the trial's` happens twice often than `before the end` or `before the officer`.
+Q: Repeated but why?\
+A: Words are chosen randomly. If words are repeated more often, they will be appear more often.
+
+### Model statistics
+
+```text
+Prefixes (states):        19378
+Unique transitions:       26592
+Total observations:       29571
+Unique words:             5974
+Avg transitions / state:  1,37
+Avg observations / state: 1,53
+```
+
+#### Prefixes (states)
+
+Number of unique n-gram prefixes.
+
+```text
+["I","am"]
+["You","are"]
+["The","cat"]
+```
+
+#### Unique transitions
+
+Number of unique transitions:
+
+```text
+["I","am"] -> happy
+["I","am"] -> tired
+```
+
+#### Total observations
+
+How many times transitions appear in the corpus (sum of frequencies).
+
+Example:
+
+```text
+I am happy   (5)
+I am tired   (2)
+```
+
+Total = 7
+
+#### Unique words
+
+The size of the model's vocabulary.
+
+#### Avg transitions/state
+
+How "branchy" the model is:
+
+- ~1 — text is almost deterministic
+- 2-5 — typical natural language
+- 10+ — very diverse corpus

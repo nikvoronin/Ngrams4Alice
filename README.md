@@ -67,8 +67,8 @@ Number of unique n-gram prefixes.
 Number of unique transitions:
 
 ```text
-["I","am"] -> happy
-["I","am"] -> tired
+["I","am"] → happy
+["I","am"] → tired
 ```
 
 #### Total observations
@@ -92,6 +92,6 @@ The size of the model's vocabulary.
 
 How "branchy" the model is:
 
-- ~1 — text is almost deterministic
-- 2-5 — typical natural language
-- 10+ — very diverse corpus
+- ~1 -- text is almost deterministic
+- 2-5 -- typical natural language
+- 10+ -- very diverse corpus
